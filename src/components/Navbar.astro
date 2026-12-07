@@ -1,12 +1,19 @@
+---
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+const homeHref = `${basePath}/`;
+const aboutHref = `${homeHref}nosotros`;
+const { active = 'productos' } = Astro.props;
+---
+
 <header class="site-header">
-	<a class="brand" href="/" aria-label="Tienda Austro, inicio">
+	<a class="brand" href={homeHref} aria-label="Tienda Austro, inicio">
 		<span class="brand-mark" aria-hidden="true">⌂</span>
 		<span>Tienda Austro</span>
 	</a>
 	<nav aria-label="Navegación principal">
-		<a href="/">Inicio</a>
-		<a class:active={Astro.url.pathname === '/'} href="/">Productos</a>
-		<a class:active={Astro.url.pathname === '/nosotros'} href="/nosotros">Nosotros</a>
+		<a href={homeHref}>Inicio</a>
+		<a class={active === 'productos' ? 'active' : undefined} href={homeHref}>Productos</a>
+		<a class={active === 'nosotros' ? 'active' : undefined} href={aboutHref}>Nosotros</a>
 	</nav>
 </header>
 

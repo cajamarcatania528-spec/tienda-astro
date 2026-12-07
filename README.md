@@ -1,46 +1,28 @@
-# Astro Starter Kit: Basics
+# Tienda Austro
+
+Catálogo de productos artesanales creado con Astro.
+
+## Ejecutar en local
 
 ```sh
-npm create astro@latest -- --template basics
+npm ci
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Crear la versión para publicar
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```sh
+npm run build
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+Astro genera el sitio estático en la carpeta `dist/`.
 
-## 🧞 Commands
+## Publicar en GitHub Pages
 
-All commands are run from the root of the project, from a terminal:
+El workflow de `.github/workflows/deploy.yml` compila el sitio y publica `dist/`
+cuando se actualiza la rama `master`.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+En GitHub, abre **Settings → Pages** y selecciona **GitHub Actions** en
+**Build and deployment → Source**. El sitio estará disponible en:
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+<https://cajamarcatania528-spec.github.io/tienda-astro/>
