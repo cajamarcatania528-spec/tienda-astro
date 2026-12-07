@@ -1,11 +1,112 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Navbar from '../components/Navbar.astro';
+import Futer from '../components/Futer.astro';
+import { productos } from '../data/productos.js';
 ---
 
 <Layout>
-	<Welcome />
+	<Navbar />
+	<main class="catalog">
+		<div class="catalog-heading">
+			<h1>Catálogo</h1>
+			<p>Conoce nuestros productos artesanales</p>
+		</div>
+
+		<section class="products" aria-label="Productos">
+			{productos.map((producto) => (
+				<article class="product-card">
+					<img src={producto.imagen} alt={producto.nombre} loading="lazy" />
+					<div class="product-info">
+						<span class="category">{producto.categoria}</span>
+						<h2>{producto.nombre}</h2>
+						<strong>${producto.precio.toFixed(2)}</strong>
+					</div>
+				</article>
+			))}
+		</section>
+	</main>
+	<Futer />
 </Layout>
+
+<style>
+	.catalog {
+		width: min(100% - 40px, 1000px);
+		flex: 1;
+		margin: 0 auto;
+		padding: 28px 0;
+	}
+
+	.catalog-heading h1 {
+		margin: 0 0 8px;
+		font-size: 24px;
+	}
+
+	.catalog-heading p {
+		margin: 0 0 16px;
+		color: #796f67;
+		font-size: 13px;
+	}
+
+	.products {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 14px;
+	}
+
+	.product-card {
+		overflow: hidden;
+		border-radius: 12px;
+		background: #fff;
+		box-shadow: 0 3px 12px #34291e12;
+	}
+
+	.product-card img {
+		display: block;
+		width: 100%;
+		height: 154px;
+		object-fit: cover;
+	}
+
+	.product-info {
+		min-height: 100px;
+		padding: 10px;
+	}
+
+	.category {
+		display: inline-block;
+		border-radius: 99px;
+		background: #f8e7c7;
+		color: #ad4b31;
+		font-size: 10px;
+		font-weight: 700;
+		padding: 3px 7px;
+	}
+
+	.product-info h2 {
+		margin: 7px 0;
+		font-size: 14px;
+	}
+
+	.product-info strong {
+		color: #b94d32;
+		font-size: 14px;
+	}
+
+	@media (max-width: 700px) {
+		.products {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.catalog {
+			width: min(100% - 28px, 520px);
+			padding: 22px 0;
+		}
+	}
+
+	@media (max-width: 420px) {
+		.products {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

@@ -1,0 +1,73 @@
+<header class="site-header">
+	<a class="brand" href="/" aria-label="Tienda Austro, inicio">
+		<span class="brand-mark" aria-hidden="true">⌂</span>
+		<span>Tienda Austro</span>
+	</a>
+	<nav aria-label="Navegación principal">
+		<a href="/">Inicio</a>
+		<a class:active={Astro.url.pathname === '/'} href="/">Productos</a>
+		<a class:active={Astro.url.pathname === '/nosotros'} href="/nosotros">Nosotros</a>
+	</nav>
+</header>
+
+<style>
+	.site-header {
+		display: flex;
+		height: 46px;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 max(24px, calc((100% - 1000px) / 2));
+		background: #2e2925;
+		color: #fff;
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: inherit;
+		font-size: 14px;
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.brand-mark {
+		display: grid;
+		width: 22px;
+		height: 22px;
+		place-items: center;
+		border-radius: 6px;
+		background: #bd4f32;
+		font-size: 16px;
+	}
+
+	nav {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+	}
+
+	nav a {
+		border-radius: 99px;
+		color: #f0dfd1;
+		font-size: 11px;
+		padding: 7px 12px;
+		text-decoration: none;
+	}
+
+	nav a.active {
+		background: #bd4f32;
+		color: white;
+		font-weight: 700;
+	}
+
+	@media (max-width: 420px) {
+		.site-header {
+			padding: 0 12px;
+		}
+
+		nav a {
+			padding: 7px 8px;
+		}
+	}
+</style>

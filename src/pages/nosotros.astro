@@ -1,0 +1,80 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Futer from '../components/Futer.astro';
+import Beneficio from '../components/Beneficio.astro';
+---
+
+<Layout>
+	<Navbar />
+	<main class="about">
+		<section class="introduction">
+			<h1>Sobre Tienda Austro</h1>
+			<p>
+				Tienda Austro reúne productos elaborados por artesanos y productores locales. Queremos
+				compartir la creatividad, las tradiciones y los sabores de nuestra región.
+			</p>
+		</section>
+
+		<section class="benefits" aria-label="Beneficios de comprar en Tienda Austro">
+			<Beneficio
+				icono="📦"
+				titulo="Envíos locales"
+				texto="Llevamos tus compras a distintos sectores de Cuenca."
+			/>
+			<Beneficio
+				icono="🔒"
+				titulo="Pago seguro"
+				texto="Tu compra se realiza de forma sencilla y segura."
+			/>
+			<Beneficio
+				icono="🧵"
+				titulo="Productos artesanales"
+				texto="Apoyamos el trabajo y las técnicas de productores locales."
+			/>
+		</section>
+	</main>
+	<Futer />
+</Layout>
+
+<style>
+	.about {
+		width: min(100% - 40px, 1000px);
+		flex: 1;
+		margin: 0 auto;
+		padding: 36px 0;
+	}
+
+	.introduction {
+		max-width: 680px;
+		margin-bottom: 28px;
+	}
+
+	h1 {
+		margin: 0 0 12px;
+		font-size: 26px;
+	}
+
+	.introduction p {
+		margin: 0;
+		color: #625c56;
+		font-size: 16px;
+		line-height: 1.6;
+	}
+
+	.benefits {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 16px;
+	}
+
+	@media (max-width: 700px) {
+		.about {
+			width: min(100% - 28px, 520px);
+		}
+
+		.benefits {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
